@@ -180,9 +180,9 @@ Designed, segmented, and implemented an enterprise campus core network in **Cisc
 
 # Network Traffic Analysis & Deep Packet Inspection with Wireshark
 
-![PING PACKETS](ping-packets.png)
+![PING PACKETS](PING-PACKETS.png)
 
-![DHCP EXCHANGE](dhcp-exchange.png)
+![DHCP EXCHANGE](DHCP-EXCHANGE.png)
 
 ## Project Overview
 Conducted live network traffic capture, protocol dissection, and security troubleshooting using **Wireshark** on **Kali Linux** (`david@kali`) inside a virtualized **VMware Workstation** lab (`192.168.17.0/24`). The objective was to inspect real-time Layer 2 through Layer 7 network behavior, diagnose authentication failures, verify DHCP/DNS/ICMP flows, and analyze throughput and TCP anomalies.
