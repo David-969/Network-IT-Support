@@ -178,6 +178,52 @@ Designed, segmented, and implemented an enterprise campus core network in **Cisc
 `Multilayer Switching (SVI)` • `Layer 3 IP Routing` • `DHCP Relay (ip helper-address)` • `OSPF Dynamic Routing` • `802.1Q VLAN Trunking` • `Centralized DNS & DHCP` • `Cisco IOS`
 
 
+# Network Traffic Analysis & Deep Packet Inspection with Wireshark
+
+![Wireshark Packet Capture Overview](wireshark-capture-overview.png)
+
+## Project Overview
+Conducted live network traffic capture, protocol dissection, and security troubleshooting using **Wireshark** on **Kali Linux** (`david@kali`) inside a virtualized **VMware Workstation** lab (`192.168.17.0/24`). The objective was to inspect real-time Layer 2 through Layer 7 network behavior, diagnose authentication failures, verify DHCP/DNS/ICMP flows, and analyze throughput and TCP anomalies.
+
+---
+
+## Lab Environment & Network Parameters
+* **Analysis Workstation:** Kali Linux (`192.168.17.128`, Interface: `eth0`)
+* **Target Host / Peer Node:** Windows / Lab Target (`192.168.17.129`)
+* **Default Gateway / DNS Forwarder:** `192.168.17.2`
+* **Local Subnet Segment:** `192.168.17.0/24` (VMware Virtual Network)
+* **Primary Tooling:** Wireshark (`sudo wireshark`), Wireshark Flow Graphs, and I/O Throughput Graphs
+
+---
+
+## Key Packet Analysis & Engineering Highlights
+
+### 1. Core Protocol Dissection (ARP, DHCP, DNS, ICMP & TLS)
+* **Address Resolution (ARP) & DHCP Lease Flow:** Captured Layer 2 broadcast ARP requests (`Who has 192.168.17.2? Tell 192.168.17.1`) alongside full **DHCP Request / DHCP ACK** handshakes (`Transaction ID 0x3f445e0b`) and local **LLMNR** queries (`ANY CLOUDNET`) using Wireshark **Flow Graphs**.
+* **DNS Query & Response Inspection:** Applied the `dns` display filter to trace standard `A` and `AAAA` queries from `192.168.17.128` to `192.168.17.2` (resolving domains such as `example.org`, `www.youtube.com`, and Mozilla services) and verified `CNAME` chains and authoritative `SOA` records.
+* **ICMP Reachability & Latency Verification:** Filtered `icmp` traffic to validate end-to-end Echo Request/Reply pairs (`ping 8.8.8.8`), inspecting sequence numbers, TTL values (`ttl=64` outbound, `ttl=128` inbound), and round-trip response timing.
+* **Encrypted Web Traffic (TLSv1.2):** Observed TCP 3-way handshakes (`SYN`, `SYN-ACK`, `ACK`) transitioning into encrypted `TLSv1.2 Application Data` sessions on port `443`.
+
+### 2. SMB2 Authentication & Access Troubleshooting
+* Inspected internal host-to-host **SMB2 (`Server Message Block`)** and **NetBIOS (`NBSS`)** traffic between `192.168.17.128` and `192.168.17.129`.
+* Identified NTLMSSP authentication negotiation sequences (`NTLMSSP_NEGOTIATE`, `NTLMSSP_CHALLENGE`, `NTLMSSP_AUTH`) and pinpointed specific security error responses including **`STATUS_LOGON_FAILURE`** and **`STATUS_ACCESS_DENIED`** during `IPC$` tree connection requests, followed by TCP session resets (`RST, ACK`).
+
+### 3. Traffic Volume & TCP Error Graphing
+* Generated **Wireshark I/O Graphs (`eth0`)** across a 1,250-second capture window (`1 sec Intervals`) to visualize packet-per-second throughput bursts (peaking above `150 packets/sec`) and monitor `tcp.analysis` error flags.
+
+---
+
+## Display Filters & Diagnostic Workflows Used
+* `icmp` — Isolated external ping requests and replies to `8.8.8.8`.
+* `dns` — Audited domain name resolution queries, `CNAME` aliases, and response codes.
+* `tcp.analysis...` — Monitored TCP retransmissions, resets, and window behavior via I/O Graphs.
+* **Statistics → Flow Graph** — Visualized multi-protocol sequence timelines across `ARP`, `DHCP`, `IGMPv3`, `ICMPv6`, and `LLMNR`.
+
+---
+
+## Technical Skills Demonstrated
+`Wireshark` • `Deep Packet Inspection` • `TCP/IP Protocol Analysis` • `SMB2 / NTLMSSP Troubleshooting` • `DNS & DHCP Dissection` • `Kali Linux` • `Network Security & Forensics`
+
 
 
 
