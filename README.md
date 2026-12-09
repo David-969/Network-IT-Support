@@ -189,9 +189,9 @@ Designed, segmented, and implemented an enterprise campus core network in **Cisc
 
 ![DHCP SERVER CLI](dhcp-server-cli.png)
 
-![Server Manager Dashboard](server-manager-dashboard.png)
+![AD DS USERS & COMPUTERS](ad-ds-users-computers.png)
 
-![Server Manager Dashboard](server-manager-dashboard.png)
+![Device To Domain](device-to-domain.png)
 
 ## Project Overview
 Deployed and configured an enterprise **Windows Server 2025** Domain Controller (`DC01`) inside a virtualized **VMware Workstation** lab environment. The project establishes centralized identity management, domain-integrated name resolution, automated IP address provisioning, and domain-joined client authentication for the **`cloudnet.local`** enterprise domain.
