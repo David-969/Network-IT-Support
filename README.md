@@ -59,6 +59,8 @@ Engineered a clean IPv4 subnetting scheme separating `/24` local branch networks
 
 
 
+---
+
 
 # Hierarchical Enterprise VLAN & Router-on-a-Stick Network Design
 
@@ -177,6 +179,8 @@ Designed, segmented, and implemented an enterprise campus core network in **Cisc
 ## Technical Skills Demonstrated
 `Multilayer Switching (SVI)` • `Layer 3 IP Routing` • `DHCP Relay (ip helper-address)` • `OSPF Dynamic Routing` • `802.1Q VLAN Trunking` • `Centralized DNS & DHCP` • `Cisco IOS`
 
+
+---
 
 # Network Traffic Analysis & Deep Packet Inspection with Wireshark
 
