@@ -1,5 +1,8 @@
 Multi-Building Enterprise Network Design & Implementation
 
+
+![Topology Diagram](topology-Diagram.png)
+
 Project Overview
 Designed, configured, and validated a multi-site enterprise network infrastructure in Cisco Packet Tracer interconnecting three separate office buildings (Building A, Building B, and Building C). The objective was to build a scalable, segmented IPv4 network with automated dynamic routing and zero-touch client IP provisioning across remote branches.
 
