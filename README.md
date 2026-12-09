@@ -176,3 +176,83 @@ Designed, segmented, and implemented an enterprise campus core network in **Cisc
 
 ## Technical Skills Demonstrated
 `Multilayer Switching (SVI)` • `Layer 3 IP Routing` • `DHCP Relay (ip helper-address)` • `OSPF Dynamic Routing` • `802.1Q VLAN Trunking` • `Centralized DNS & DHCP` • `Cisco IOS`
+
+
+
+
+
+
+
+# Windows Server 2025 Active Directory (AD DS), DNS & DHCP Deployment
+
+![Server Dashboard](server-dashboard.png)
+
+![DHCP SERVER CLI](dhcp-server-cli.png)
+
+![Server Manager Dashboard](server-manager-dashboard.png)
+
+![Server Manager Dashboard](server-manager-dashboard.png)
+
+## Project Overview
+Deployed and configured an enterprise **Windows Server 2025** Domain Controller (`DC01`) inside a virtualized **VMware Workstation** lab environment. The project establishes centralized identity management, domain-integrated name resolution, automated IP address provisioning, and domain-joined client authentication for the **`cloudnet.local`** enterprise domain.
+
+---
+
+## Virtual Infrastructure & Architecture
+* **Hypervisor Platform:** VMware Workstation (Multi-VM Enterprise Lab: `Windows Server 2025` & `Windows Server 2025 (2)`)
+* **Primary Domain Controller:** `DC01.cloudnet.local` (Windows Server 2025)
+* **Member Server / Client Node:** `WIN-4I2V17P3V0J.cloudnet.local` (Domain-joined Windows host)
+* **Core Server Roles Installed:**
+  * Active Directory Domain Services (`AD DS`)
+  * Domain Name System (`DNS`)
+  * Dynamic Host Configuration Protocol (`DHCP`)
+  * File and Storage Services
+
+---
+
+## Network & IPv4 Addressing Configuration
+
+| Parameter | Configuration Value | Purpose |
+| :--- | :--- | :--- |
+| **Domain Name** | `cloudnet.local` | Enterprise Active Directory Forest & Domain |
+| **Domain Controller Hostname** | `DC01.cloudnet.local` | Primary AD DS, DNS, and DHCP Server |
+| **DC01 Static IPv4 Address** | `192.168.175.131` | Static Server IP for DNS/AD Consistency |
+| **Subnet Mask** | `255.255.255.0` (`/24`) | Local Enterprise LAN Segment (`192.168.175.0/24`) |
+| **Default Gateway** | `192.168.175.2` | VMware NAT / Virtual Network Gateway |
+| **Preferred DNS Server** | `192.168.175.131` | Active Directory-Integrated DNS (`DC01`) |
+| **DHCP Scope Name** | `cloudnet LAN` | Dynamic Client IP Pool (`192.168.175.150` – `.200`) |
+| **DHCP Lease Duration** | `8 Days` (`8.00:00:00`) | Standard Enterprise Lease Lifecycle |
+
+---
+
+## Key Implementations & Engineering Highlights
+
+
+### 1. Active Directory Domain Services (`AD DS`) & Identity Management
+* Promoted `DC01` to a Primary Domain Controller hosting the **`cloudnet.local`** forest and domain.
+* Configured **Active Directory Users and Computers (ADUC)**, creating and managing organizational user accounts (e.g., `Admin`, `Joe Yeboah`) and verifying default security groups (`Domain Admins`, `Domain Users`, `DHCP Administrators`, `DnsAdmins`).
+* Joined a secondary Windows node (`WIN-4I2V17P3V0J`) to the `cloudnet.local` domain, verifying full computer object registration and domain authentication.
+
+### 2. Active Directory-Integrated DNS Configuration
+* Deployed DNS alongside AD DS on `DC01` (`192.168.175.131`) to manage forward lookup zones and SRV records required for domain logons and client discovery.
+* Configured static loopback/host DNS settings (`192.168.175.131`) on `DC01` to ensure reliable internal name resolution across the domain.
+
+### 3. Enterprise DHCP Server Deployment & Authorization
+* Installed and authorized the **DHCP Server** role (`dc01.cloudnet.local`) within Active Directory.
+* Created and activated the **`cloudnet LAN` (`192.168.175.0/24`)** IPv4 scope with an active address pool ranging from **`192.168.175.150` to `192.168.175.200`**, reserving `.1`–`.149` for static servers, routers, and infrastructure devices.
+
+---
+
+## Verification & PowerShell Diagnostics
+
+* **Service & Role Health:** Verified green operational status for `AD DS`, `DHCP`, `DNS`, and `File and Storage Services` inside **Server Manager Dashboard**.
+* **PowerShell Scope & Service Audits:**
+  * Confirmed active service state via `Get-Service dhcpserver` (`Status: Running`).
+  * Validated active IPv4 scope boundaries and lease settings via `Get-DhcpServerv4Scope` (`ScopeId: 192.168.175.0`, `State: Active`).
+  * Verified primary DNS suffix (`cloudnet.local`) and adapter bindings via `ipconfig /all`.
+* **Domain Join Validation:** Confirmed domain membership (`Member of Domain: cloudnet.local`) in **System Properties** on the joined client system.
+
+---
+
+## Technical Skills Demonstrated
+`Windows Server 2025` • `Active Directory (AD DS)` • `Enterprise DNS & DHCP` • `PowerShell Administration` • `Domain Join & Identity Management` • `VMware Workstation` • `Windows Systems Administration`
