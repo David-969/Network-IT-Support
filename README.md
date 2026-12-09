@@ -106,3 +106,65 @@ Designed, segmented, and implemented a hierarchical two-tier enterprise campus n
 
 ## Technical Skills Demonstrated
 `VLAN Segmentation` • `802.1Q Trunking` • `Inter-VLAN Routing (Router-on-a-Stick)` • `Multi-Scope DHCP` • `Spanning Tree PortFast` • `Hierarchical Network Design` • `Cisco IOS`
+
+
+---
+
+# Enterprise Layer 3 Multilayer Switch & Centralized Data Center Network
+
+![Multilayer Core Network Topology](multilayer-core-network-topology.png)
+
+## Project Overview
+Designed, segmented, and implemented an enterprise campus core network in **Cisco Packet Tracer** utilizing a **Cisco Catalyst 3560-24PS Multilayer Switch** for wire-speed inter-VLAN routing and a **Cisco CGR1240 Router** connecting to centralized data center servers. The architecture supports five isolated departments (**IT**, **HR**, **Sales**, **Credit**, and **Accountant**) with automated cross-subnet **DHCP relay**, **OSPF dynamic routing**, and centralized **DNS/Web services**.
+
+---
+
+## Network Architecture & Hardware
+* **Layer 3 Core Switch:** 1x Cisco Catalyst 3560-24PS Multilayer Switch (`Multilayer Switch0`)
+* **WAN / Data Center Edge Router:** 1x Cisco CGR1240 Industrial Router (`Router2`)
+* **Access Layer Switches:** 5x Cisco Catalyst 2960-24TT Switches (`Switch1`, `Switch2`, `Switch3`, `Switch5`, `Switch7`)
+* **Centralized Enterprise Servers:** 2x Dedicated Servers (`Server0` for DHCP/DNS, `Server1` for Intranet Web Hosting)
+* **End-User Workstations:** 15x Departmental Client Laptops (three endpoints per department)
+
+---
+
+## Departmental VLAN & IPv4 Addressing Plan
+
+| Segment / Department | VLAN ID | Subnet & Mask | Layer 3 Gateway | Gateway IP | Infrastructure Node |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **IT** | `VLAN 10` | `192.168.10.0/24` | `Multilayer Switch0` (`Vlan10`) | `192.168.10.1` | `Switch7` |
+| **HR** | `VLAN 20` | `192.168.20.0/24` | `Multilayer Switch0` (`Vlan20`) | `192.168.20.1` | `Switch5` |
+| **Sales** | `VLAN 30` | `192.168.30.0/24` | `Multilayer Switch0` (`Vlan30`) | `192.168.30.1` | `Switch1` |
+| **Credit** | `VLAN 40` | `192.168.40.0/24` | `Multilayer Switch0` (`Vlan40`) | `192.168.40.1` | `Switch2` |
+| **Accountant** | `VLAN 50` | `192.168.50.0/24` | `Multilayer Switch0` (`Vlan50`) | `192.168.50.1` | `Switch3` |
+| **Core Transit Link** | — (Routed) | `10.0.0.0/30` | `Switch0` ↔ `Router2` | `.1` / `.2` | Point-to-Point Core Uplink |
+| **Server0 Network** | — (Routed) | `10.10.100.0/24` | `Router2` | `10.10.100.1` | `Server0` (`10.10.100.10` — DHCP/DNS) |
+| **Server1 Network** | — (Routed) | `10.10.200.0/24` | `Router2` | `10.10.200.1` | `Server1` (`10.10.200.10` — Web Portal) |
+
+---
+
+## Key Implementations & Engineering Highlights
+
+### 1. Wire-Speed Inter-VLAN Routing (SVIs)
+* Enabled global Layer 3 routing (`ip routing`) on the **Catalyst 3560-24PS Multilayer Switch**.
+* Configured five **Switch Virtual Interfaces (`Vlan10`–`Vlan50`)** as departmental default gateways, eliminating Router-on-a-Stick hairpin bottlenecks and isolating Layer 2 broadcast traffic per department.
+* Established **IEEE 802.1Q trunks** (`switchport trunk encapsulation dot1q`) across all five access-layer uplinks and enabled `spanning-tree portfast` on user-facing ports.
+
+### 2. Centralized DHCP Relay (`ip helper-address`) & DNS
+* Deployed `ip helper-address 10.10.100.10` across all five departmental SVIs on `Multilayer Switch0` to convert local client `DHCPDISCOVER` broadcasts into unicast packets forwarded to `Server0`.
+* Configured five centralized DHCP scopes and internal DNS A-records (`portal.company.local` → `10.10.200.10`) so every workstation across all five VLANs automatically receives IP settings and resolves internal web apps by hostname.
+
+### 3. Dynamic Routing Between Core Switch & Edge Router (OSPF)
+* Converted the core uplink between `Multilayer Switch0` and `Router2` into a Layer 3 `/30` routed link (`no switchport`) and configured single-area **OSPF (`router ospf 1`, `area 0`)** so campus VLANs and server subnets dynamically exchange routes.
+
+---
+
+## Verification & Troubleshooting Validation
+* **SVI & Trunk Status:** Verified all five SVIs reached `up/up` state and confirmed active 802.1Q trunking via `show ip interface brief` and `show interfaces trunk`.
+* **OSPF Route Exchange:** Confirmed neighbor adjacency between `Multilayer Switch0` and `Router2` via `show ip ospf neighbor` and verified `O` routes in `show ip route`.
+* **End-to-End Service Validation:** Confirmed clients in every VLAN leased valid DHCP addresses from `10.10.100.10` and successfully loaded the internal portal hosted on `Server1` (`10.10.200.10`) via DNS name resolution.
+
+---
+
+## Technical Skills Demonstrated
+`Multilayer Switching (SVI)` • `Layer 3 IP Routing` • `DHCP Relay (ip helper-address)` • `OSPF Dynamic Routing` • `802.1Q VLAN Trunking` • `Centralized DNS & DHCP` • `Cisco IOS`
